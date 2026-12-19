@@ -21,6 +21,11 @@ resource "azurerm_storage_account" "this" {
   allow_nested_items_to_be_public = false
   tags                            = merge(var.tags, local.standard_tags)
 
+  network_rules {
+    default_action = "Deny"
+    bypass         = ["AzureServices"]
+  }
+
   lifecycle {
     prevent_destroy = true
   }
