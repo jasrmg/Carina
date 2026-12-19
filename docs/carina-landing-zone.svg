@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="carina-title carina-desc">
+  <title id="carina-title">Carina</title>
+  <desc id="carina-desc">The platform layer sets guardrails and a network and outputs subnet ids. A workload that needs the network takes a subnet id. A workload that does not need it leaves the subnet id out.</desc>
+  <rect width="960" height="540" fill="#101114"/>
+  <text x="56" y="78" fill="#f4f1ea" font-family="Georgia, 'Palatino Linotype', Palatino, serif" font-size="64">Carina</text>
+  <text x="58" y="108" fill="#9a9ba3" font-family="Segoe UI, system-ui, sans-serif" font-size="16">An Azure landing zone in Terraform.</text>
+  <text x="56" y="176" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">PLATFORM LAYER</text>
+  <text x="524" y="176" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">WORKLOAD LAYER</text>
+  <rect x="56" y="196" width="380" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="246" y="224" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Management groups and policy</text>
+  <text x="246" y="244" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">guardrails, allowed regions, required tags</text>
+  <line x1="436" y1="230" x2="516" y2="230" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="516,226 524,230 516,234" fill="#d7d8de"/>
+  <rect x="524" y="196" width="380" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="714" y="224" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Workload without a subnet</text>
+  <text x="714" y="244" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">storage, identity, log workspace</text>
+  <rect x="56" y="292" width="380" height="68" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="246" y="320" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Hub and spoke network</text>
+  <text x="246" y="340" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">virtual networks and spoke subnets</text>
+  <line x1="246" y1="360" x2="246" y2="380" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="242,380 246,388 250,380" fill="#d7d8de"/>
+  <rect x="56" y="388" width="380" height="68" rx="8" fill="#16181d" stroke="#e08a5a" stroke-width="1.5"/>
+  <text x="246" y="416" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Outputs</text>
+  <text x="246" y="436" text-anchor="middle" fill="#e08a5a" font-family="Consolas, ui-monospace, monospace" font-size="12">virtual network id, subnet ids</text>
+  <line x1="436" y1="422" x2="516" y2="422" stroke="#e08a5a"/>
+  <polygon points="516,418 524,422 516,426" fill="#e08a5a"/>
+  <rect x="524" y="388" width="380" height="68" rx="8" fill="#16181d" stroke="#e08a5a" stroke-width="1.5"/>
+  <text x="714" y="416" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Workload with a subnet</text>
+  <text x="714" y="436" text-anchor="middle" fill="#e08a5a" font-family="Consolas, ui-monospace, monospace" font-size="12">takes a subnet id, lands in that subnet</text>
+  <text x="56" y="508" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12">one Terraform state per folder</text>
+</svg>
