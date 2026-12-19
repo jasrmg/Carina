@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   validate:
-    uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@cd10d230710a933d4faff31904b2ab57ed55b5a0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@cd10d230710a933d4faff31904b2ab57ed55b5a0 #v1.3.0
