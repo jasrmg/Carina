@@ -1,0 +1,83 @@
+# input variables for the private endpoint module
+
+variable "workload" {
+  type        = string
+  description = "short name of the workload that owns the private endpoint"
+
+  validation {
+    condition     = can(regex("^[a-z][a-z0-9]{1,15}$", var.workload))
+    error_message = "workload must be 2 to 16 lowercase letters or digits and start with a letter"
+  }
+}
+
+variable "environment" {
+  type        = string
+  description = "environment the private endpoint belongs to"
+
+  validation {
+    condition     = contains(["dev", "prod"], var.environment)
+    error_message = "environment must be dev or prod"
+  }
+}
+
+variable "location" {
+  type        = string
+  description = "azure region for the private endpoint"
+
+  validation {
+    condition     = contains(["southeastasia", "eastasia"], var.location)
+    error_message = "location must be se or east asia"
+  }
+}
+
+variable "resource_group_name" {
+  type        = string
+  description = "resource group that holds the private endpoint"
+}
+
+variable "subnet_id" {
+  type        = string
+  description = "subnet id the private endpoint lands in"
+
+  validation {
+    condition     = can(regex("^/subscriptions/.+/resourceGroups/.+/providers/Microsoft.Network/virtualNetworks/.+/subnets/.+$", var.subnet_id))
+    error_message = "subnet_id must be a subnet resource id"
+  }
+}
+
+variable "target_resource_id" {
+  type        = string
+  description = "resource id of the service the private endpoint connects to"
+}
+
+variable "subresource_names" {
+  type        = list(string)
+  description = "private link subresource names, such as blob"
+  default     = ["blob"]
+}
+
+variable "owner" {
+  type        = string
+  description = "person or team that owns the private endpoint. becomes the owner tag"
+
+  validation {
+    condition     = length(trimspace(var.owner)) > 0
+    error_message = "owner must not be empty"
+  }
+}
+
+variable "cost_center" {
+  type        = string
+  description = "cost center the private endpoint is charged to. becomes the cost_center tag"
+
+  validation {
+    condition     = length(trimspace(var.cost_center)) > 0
+    error_message = "cost_center must not be empty"
+  }
+}
+
+variable "tags" {
+  type        = map(string)
+  description = "extra tags to add. the standard tags win if a key is repeated"
+  default     = {}
+}
