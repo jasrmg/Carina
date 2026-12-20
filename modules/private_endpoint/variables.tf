@@ -30,9 +30,14 @@ variable "location" {
   }
 }
 
-variable "resource_group_name" {
+variable "resource_group_id" {
   type        = string
-  description = "resource group that holds the private endpoint"
+  description = "resource id of the rg that holds the private endpoint"
+
+  validation {
+    condition     = can(regex("^/subscriptions/[^/]+/resourceGroups/[^/]+$", var.resource_group_id))
+    error_message = "resource_group_id must be a resource group id"
+  }
 }
 
 variable "subnet_id" {

@@ -1,4 +1,4 @@
-# private endpoint that requires a subnet id
+# private endpoint that requires a subnet id, built by the azure verified module
 
 locals {
   name = "pe-${var.workload}-${var.environment}"
@@ -11,17 +11,18 @@ locals {
   }
 }
 
-resource "azurerm_private_endpoint" "this" {
-  name                = local.name
-  location            = var.location
-  resource_group_name = var.resource_group_name
-  subnet_id           = var.subnet_id
-  tags                = merge(var.tags, local.standard_tags)
+module "avm" {
+  source  = "Azure/avm-res-network-privateendpoint/azurerm"
+  version = "0.3.1"
 
-  private_service_connection {
-    name                           = "psc-${var.workload}-${var.environment}"
-    private_connection_resource_id = var.target_resource_id
-    subresource_names              = var.subresource_names
-    is_manual_connection           = false
-  }
+  name                            = local.name
+  location                        = var.location
+  parent_id                       = var.resource_group_id
+  subnet_resource_id              = var.subnet_id
+  private_connection_resource_id  = var.target_resource_id
+  subresource_names               = var.subresource_names
+  private_service_connection_name = "psc-${var.workload}-${var.environment}"
+  network_interface_name          = "nic-${local.name}"
+  tags                            = merge(var.tags, local.standard_tags)
+  enable_telemetry                = false
 }
