@@ -1,4 +1,4 @@
-# storage account with the standard name and tags. no subnet id
+# storage account with the standard name and tags, built by the azure verified module. no subnet id
 
 locals {
   name = "st${var.workload}${var.environment}"
@@ -11,22 +11,23 @@ locals {
   }
 }
 
-resource "azurerm_storage_account" "this" {
+module "avm" {
+  source  = "Azure/avm-res-storage-storageaccount/azurerm"
+  version = "0.11.2"
+
   name                            = local.name
-  resource_group_name             = var.resource_group_name
   location                        = var.location
-  account_tier                    = "Standard"
-  account_replication_type        = "LRS"
+  parent_id                       = var.resource_group_id
+  account_sku_name                = "Standard_LRS"
   min_tls_version                 = "TLS1_2"
   allow_nested_items_to_be_public = false
+  public_network_access_enabled   = false
+  shared_access_key_enabled       = false
   tags                            = merge(var.tags, local.standard_tags)
+  enable_telemetry                = false
 
-  network_rules {
+  network_rules = {
     default_action = "Deny"
     bypass         = ["AzureServices"]
-  }
-
-  lifecycle {
-    prevent_destroy = true
   }
 }
