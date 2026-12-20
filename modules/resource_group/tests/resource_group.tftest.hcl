@@ -1,6 +1,6 @@
 # tests for the rg module using mock azurerm provider
 
-mock_provider "azurerm" {}
+mock_provider "azapi" {}
 
 variables {
   workload    = "flowtify"
@@ -11,15 +11,15 @@ variables {
 }
 
 run "builds_the_name_and_standard_tags" {
-  command = plan
+  command = apply
 
   assert {
-    condition     = azurerm_resource_group.this.name == "rg-flowtify-dev"
+    condition     = output.name == "rg-flowtify-dev"
     error_message = "name should be rg-<workload>-<environment>"
   }
 
   assert {
-    condition = azurerm_resource_group.this.tags == tomap({
+    condition = output.tags == tomap({
       owner       = "jasrmg"
       environment = "dev"
       cost_center = "portfolio"
@@ -31,7 +31,7 @@ run "builds_the_name_and_standard_tags" {
 }
 
 run "adds_extra_tags_and_the_standard_tags_win" {
-  command = plan
+  command = apply
 
   variables {
     tags = {
@@ -41,25 +41,25 @@ run "adds_extra_tags_and_the_standard_tags_win" {
   }
 
   assert {
-    condition     = azurerm_resource_group.this.tags["team"] == "platform"
+    condition     = output.tags["team"] == "platform"
     error_message = "extra tag was dropped"
   }
 
   assert {
-    condition     = azurerm_resource_group.this.tags["environment"] == "dev"
+    condition     = output.tags["environment"] == "dev"
     error_message = "extra tag overrode a standard tag"
   }
 }
 
 run "accepts_digits_in_the_workload" {
-  command = plan
+  command = apply
 
   variables {
     workload = "app2"
   }
 
   assert {
-    condition     = azurerm_resource_group.this.name == "rg-app2-dev"
+    condition     = output.name == "rg-app2-dev"
     error_message = "digits in the workload should be allowed"
   }
 }
