@@ -2,15 +2,20 @@
 
 output "id" {
   description = "resource id of the vnet"
-  value       = azurerm_virtual_network.this.id
+  value       = module.avm.resource_id
 }
 
 output "name" {
   description = "name of the vnet"
-  value       = azurerm_virtual_network.this.name
+  value       = module.avm.name
 }
 
 output "subnet_ids" {
   description = "subnet ids keyed by subnet name"
-  value       = { for name, subnet in azurerm_subnet.this : name => subnet.id }
+  value       = { for name, subnet in module.avm.subnets : name => subnet.resource_id }
+}
+
+output "tags" {
+  description = "tags of the vnet"
+  value       = module.avm.resource.tags
 }
