@@ -15,13 +15,13 @@ module "resource_group" {
 }
 
 module "network" {
-  source              = "../../modules/network"
-  workload            = local.workload
-  environment         = local.environment
-  location            = module.resource_group.location
-  resource_group_name = module.resource_group.name
-  address_space       = var.address_space
-  subnets             = var.subnets
-  owner               = var.owner
-  cost_center         = var.cost_center
+  source            = "../../modules/network"
+  workload          = local.workload
+  environment       = local.environment
+  location          = module.resource_group.location
+  resource_group_id = module.resource_group.id
+  address_space     = var.address_space
+  subnets           = var.subnets
+  owner             = var.owner
+  cost_center       = var.cost_center
 }

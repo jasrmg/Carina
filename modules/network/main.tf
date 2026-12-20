@@ -1,4 +1,4 @@
-# virtual network and subnets with the standard name and tags
+# virtual network and subnets with the standard name and tags, built by the azure verified module
 
 locals {
   name = "vnet-${var.workload}-${var.environment}"
@@ -9,32 +9,30 @@ locals {
     cost_center = var.cost_center
     managed_by  = "terraform"
   }
-}
 
-resource "azurerm_virtual_network" "this" {
-  name                = local.name
-  location            = var.location
-  resource_group_name = var.resource_group_name
-  address_space       = var.address_space
-  tags                = merge(var.tags, local.standard_tags)
-}
-
-resource "azurerm_subnet" "this" {
-  for_each = var.subnets
-
-  name                 = each.key
-  resource_group_name  = var.resource_group_name
-  virtual_network_name = azurerm_virtual_network.this.name
-  address_prefixes     = each.value.address_prefixes
-
-  dynamic "delegation" {
-    for_each = each.value.delegation == null ? [] : [each.value.delegation]
-    content {
-      name = delegation.value.name
-      service_delegation {
-        name    = delegation.value.service_name
-        actions = delegation.value.actions
-      }
+  subnets = {
+    for name, subnet in var.subnets : name => {
+      name             = name
+      address_prefixes = subnet.address_prefixes
+      delegations = subnet.delegation == null ? [] : [{
+        name = subnet.delegation.name
+        service_delegation = {
+          name = subnet.delegation.service_name
+        }
+      }]
     }
   }
+}
+
+module "avm" {
+  source  = "Azure/avm-res-network-virtualnetwork/azurerm"
+  version = "0.23.0"
+
+  name             = local.name
+  location         = var.location
+  parent_id        = var.resource_group_id
+  address_space    = var.address_space
+  subnets          = local.subnets
+  tags             = merge(var.tags, local.standard_tags)
+  enable_telemetry = false
 }

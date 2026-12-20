@@ -1,8 +1,20 @@
-# tests for the prod platform using mock azurerm provider
+# tests for the prod platform using mock azapi provider
 
-mock_provider "azapi" {}
+mock_provider "azapi" {
+  override_resource {
+    target = module.resource_group.module.avm.azapi_resource.this[0]
+    values = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-carina-prod"
+    }
+  }
 
-mock_provider "azurerm" {}
+  override_resource {
+    target = module.network.module.avm.azapi_resource.vnet
+    values = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-carina-prod/providers/Microsoft.Network/virtualNetworks/vnet-carina-prod"
+    }
+  }
+}
 
 run "outputs_the_network_contract" {
   command = apply
@@ -14,7 +26,7 @@ run "outputs_the_network_contract" {
 
   assert {
     condition     = module.network.name == "vnet-carina-prod"
-    error_message = "rg name is wrong"
+    error_message = "vnet name is wrong"
   }
 
   assert {
