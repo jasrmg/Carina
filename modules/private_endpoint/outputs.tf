@@ -2,15 +2,15 @@
 
 output "id" {
   description = "resource id of the private endpoint"
-  value       = azurerm_private_endpoint.this.id
+  value       = module.avm.resource_id
 }
 
 output "name" {
   description = "name of the private endpoint"
-  value       = azurerm_private_endpoint.this.name
+  value       = module.avm.name
 }
 
 output "subnet_id" {
   description = "subnet id the private endpoint landed in"
-  value       = azurerm_private_endpoint.this.subnet_id
+  value       = var.subnet_id
 }
