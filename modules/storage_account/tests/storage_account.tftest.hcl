@@ -1,31 +1,31 @@
-# tests for the storage account module using mock azurerm provider
+# tests for the storage account module using mock azapi provider
 
-mock_provider "azurerm" {}
+mock_provider "azapi" {}
 
 variables {
-  workload            = "carina"
-  environment         = "dev"
-  location            = "southeastasia"
-  resource_group_name = "rg-carina-dev"
-  owner               = "jasrmg"
-  cost_center         = "portfolio"
+  workload          = "carina"
+  environment       = "dev"
+  location          = "southeastasia"
+  resource_group_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-carina-dev"
+  owner             = "jasrmg"
+  cost_center       = "portfolio"
 }
 
 run "builds_the_name_and_standard_tags" {
-  command = plan
+  command = apply
 
   assert {
-    condition     = azurerm_storage_account.this.name == "stcarinadev"
+    condition     = output.name == "stcarinadev"
     error_message = "name should be st<workload><environment>"
   }
 
   assert {
-    condition     = azurerm_storage_account.this.allow_nested_items_to_be_public == false
+    condition     = module.avm.resource.body.properties.allowBlobPublicAccess == false
     error_message = "public nested items should be off"
   }
 
   assert {
-    condition = azurerm_storage_account.this.tags == tomap({
+    condition = tomap(output.tags) == tomap({
       owner       = "jasrmg"
       environment = "dev"
       cost_center = "portfolio"
@@ -43,4 +43,14 @@ run "rejects_an_unknown_environment" {
   }
 
   expect_failures = [var.environment]
+}
+
+run "rejects_a_resource_group_name" {
+  command = plan
+
+  variables {
+    resource_group_id = "rg-carina-dev"
+  }
+
+  expect_failures = [var.resource_group_id]
 }
