@@ -1,5 +1,7 @@
 # tests for the prod platform using mock azurerm provider
 
+mock_provider "azapi" {}
+
 mock_provider "azurerm" {}
 
 run "outputs_the_network_contract" {

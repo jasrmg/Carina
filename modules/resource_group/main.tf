@@ -1,4 +1,4 @@
-# rg with the standard name and tags
+# rg with the standard name and tags, built by the azure verified module
 
 locals {
   name = "rg-${var.workload}-${var.environment}"
@@ -11,8 +11,12 @@ locals {
   }
 }
 
-resource "azurerm_resource_group" "this" {
-  name     = local.name
-  location = var.location
-  tags     = merge(var.tags, local.standard_tags)
+module "avm" {
+  source  = "Azure/avm-res-resources-resourcegroup/azurerm"
+  version = "0.5.0"
+
+  name             = local.name
+  location         = var.location
+  tags             = merge(var.tags, local.standard_tags)
+  enable_telemetry = false
 }

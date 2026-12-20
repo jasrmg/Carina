@@ -2,15 +2,20 @@
 
 output "id" {
   description = "resource id of the rg"
-  value       = azurerm_resource_group.this.id
+  value       = module.avm.resource_id
 }
 
 output "name" {
   description = "name of the rg"
-  value       = azurerm_resource_group.this.name
+  value       = module.avm.name
 }
 
 output "location" {
   description = "azure region of the rg"
-  value       = azurerm_resource_group.this.location
+  value       = module.avm.location
+}
+
+output "tags" {
+  description = "tags on the rg"
+  value       = module.avm.resource.tags
 }
