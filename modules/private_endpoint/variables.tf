@@ -61,6 +61,17 @@ variable "subresource_names" {
   default     = ["blob"]
 }
 
+variable "role" {
+  type        = string
+  description = "optional suffix when a workload needs more than one private endpoint"
+  default     = ""
+
+  validation {
+    condition     = var.role == "" || can(regex("^[a-z][a-z0-9]{1,15}$", var.role))
+    error_message = "role must be empty, or 2 to 16 lowercase letters or digits and start with a letter"
+  }
+}
+
 variable "owner" {
   type        = string
   description = "person or team that owns the private endpoint. becomes the owner tag"

@@ -60,6 +60,15 @@ variable "cost_center" {
   }
 }
 
+variable "role_assignments" {
+  type = map(object({
+    role_definition_id_or_name = string
+    principal_id               = string
+  }))
+  description = "optional role assignments on the storage account. used when a function app reaches storage with its managed identity"
+  default     = {}
+}
+
 variable "tags" {
   type        = map(string)
   description = "extra tags to add. the standard tags win if a key is repeated"
