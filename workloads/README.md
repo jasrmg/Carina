@@ -1,1 +1,1 @@
-the workload layer, one folder per request with its own state, taking a subnet id only when the resource needs the network.
+the workload layer. reports asks for storage and takes no subnet id. flowtify asks for storage plus a private endpoint and takes the platform private-endpoints subnet id. each environment folder has its own state.
