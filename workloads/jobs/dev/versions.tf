@@ -1,4 +1,4 @@
-# terraform and provider version constraints for the function app module
+# terraform and provider version constraints for the jobs dev workload
 
 terraform {
   required_version = "~> 1.12"

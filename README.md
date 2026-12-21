@@ -28,8 +28,8 @@ There is no `plan` or `apply` yet. Remote state, a plan comment on every pull re
 | Path | What it holds |
 | --- | --- |
 | `modules/` | Thin local modules. Each one wraps an [Azure Verified Module](https://azure.github.io/Azure-Verified-Modules/) with Carina's names, tags, and input checks. |
-| `platform/` | The platform layer. One folder per environment, `dev` and `prod`, each with its own state. Each subnet has its own network security group. The private-endpoints group allows HTTPS and PostgreSQL from inside the VNet. |
-| `workloads/` | The workload layer. One folder per request, each with its own state. Current requests are `reports`, `flowtify`, `portal`, and `ledger`. |
+| `platform/` | The platform layer. One folder per environment, `dev` and `prod`, each with its own state. Each subnet has its own network security group. The private-endpoints group allows HTTPS, PostgreSQL, and MySQL from inside the VNet. |
+| `workloads/` | The workload layer. One folder per request, each with its own state. Current requests are `reports`, `flowtify`, `portal`, `ledger`, `secrets`, `catalog`, and `jobs`. |
 | `docs/` | The diagram and the decision records. |
 
 ## How it is built
