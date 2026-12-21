@@ -75,6 +75,54 @@ run "creates_the_named_subnets" {
   }
 }
 
+run "associates_a_network_security_group" {
+  command = apply
+
+  variables {
+    subnets = {
+      container-apps = {
+        address_prefixes = ["10.10.0.0/23"]
+        delegation = {
+          name         = "container-apps"
+          service_name = "Microsoft.App/environments"
+          actions      = ["Microsoft.Network/virtualNetworks/subnets/join/action"]
+        }
+        network_security_group_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-carina-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-carina-dev-container-apps"
+      }
+      private-endpoints = {
+        address_prefixes                  = ["10.10.2.0/24"]
+        network_security_group_id         = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-carina-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-carina-dev-private-endpoints"
+        private_endpoint_network_policies = "Enabled"
+      }
+    }
+  }
+
+  assert {
+    condition     = module.avm.subnets["container-apps"].resource.body.properties.networkSecurityGroup.id == "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-carina-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-carina-dev-container-apps"
+    error_message = "container-apps should use the given network security group"
+  }
+
+  assert {
+    condition     = module.avm.subnets["private-endpoints"].resource.body.properties.privateEndpointNetworkPolicies == "Enabled"
+    error_message = "private-endpoints should enforce network security group rules"
+  }
+}
+
+run "rejects_a_network_security_group_name" {
+  command = plan
+
+  variables {
+    subnets = {
+      container-apps = {
+        address_prefixes          = ["10.10.0.0/23"]
+        network_security_group_id = "nsg-carina-dev-container-apps"
+      }
+    }
+  }
+
+  expect_failures = [var.subnets]
+}
+
 run "rejects_an_unknown_environment" {
   command = plan
 

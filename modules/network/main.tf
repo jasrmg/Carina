@@ -20,6 +20,10 @@ locals {
           name = subnet.delegation.service_name
         }
       }]
+      network_security_group = subnet.network_security_group_id == null ? null : {
+        id = subnet.network_security_group_id
+      }
+      private_endpoint_network_policies = subnet.private_endpoint_network_policies
     }
   }
 }

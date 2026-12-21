@@ -58,9 +58,11 @@ variable "subnets" {
       service_name = string
       actions      = list(string)
     }))
+    network_security_group_id         = optional(string)
+    private_endpoint_network_policies = optional(string, "Enabled")
   }))
 
-  description = "subnets keyed by name. a subnet may carry one service delegation"
+  description = "subnets keyed by name. a subnet may carry one service delegation and one network security group"
 
   validation {
     condition     = length(var.subnets) > 0
@@ -74,6 +76,22 @@ variable "subnets" {
       ]
     ]))
     error_message = "every subnet prefix must be a cidr"
+  }
+
+  validation {
+    condition = alltrue([
+      for subnet in values(var.subnets) :
+      subnet.network_security_group_id == null || can(regex("^/subscriptions/.+/resourceGroups/.+/providers/Microsoft.Network/networkSecurityGroups/.+$", subnet.network_security_group_id))
+    ])
+    error_message = "network_security_group_id must be a network security group id"
+  }
+
+  validation {
+    condition = alltrue([
+      for subnet in values(var.subnets) :
+      contains(["Disabled", "Enabled", "NetworkSecurityGroupEnabled", "RouteTableEnabled"], subnet.private_endpoint_network_policies)
+    ])
+    error_message = "private_endpoint_network_policies must be Disabled, Enabled, NetworkSecurityGroupEnabled, or RouteTableEnabled"
   }
 }
 

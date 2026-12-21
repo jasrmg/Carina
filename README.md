@@ -28,17 +28,18 @@ There is no `plan` or `apply` yet. Remote state, a plan comment on every pull re
 | Path | What it holds |
 | --- | --- |
 | `modules/` | Thin local modules. Each one wraps an [Azure Verified Module](https://azure.github.io/Azure-Verified-Modules/) with Carina's names, tags, and input checks. |
-| `platform/` | The platform layer. One folder per environment, `dev` and `prod`, each with its own state. |
+| `platform/` | The platform layer. One folder per environment, `dev` and `prod`, each with its own state. Each subnet has its own network security group. |
 | `workloads/` | The workload layer. One folder per request, each with its own state. |
-| `docs/` | The diagram. |
+| `docs/` | The diagram and the decision records. |
 
 ## How it is built
 
 - **Folders for environments.** `dev` and `prod` call the same modules with different inputs and keep separate states. Terraform workspaces are not used for long-lived environments, because they share one backend and one set of credentials.
 - **Pinned versions.** The Terraform binary is pinned in `.terraform-version`, every provider and registry module to an exact version, and each root module commits its `.terraform.lock.hcl`.
-- **Local wrappers.** Carina calls Azure Verified Modules through modules in `modules/` and does not copy their code.
+- **Local wrappers.** Carina calls Azure Verified Modules through modules in `modules/` and does not copy their code. The pins are recorded in `docs/adr-001-azure-verified-modules.md`.
+- **Generated module docs.** `terraform-docs` writes the inputs and outputs into each module, platform, and workload `README.md`.
 - **No secrets in the repository.** Inputs are not secret. Anything secret comes from the environment or Azure Key Vault. State can contain secret values in plain text, so it never goes in git and will live in a locked-down Azure Storage account.
-- **Checks before commit.** `.pre-commit-config.yaml` runs the formatter, the validator, and `tflint` on staged files.
+- **Checks before commit.** `.pre-commit-config.yaml` runs the formatter, the validator, `tflint`, `terraform-docs`, and Trivy on staged files.
 
 ## Run the checks locally
 
@@ -50,6 +51,10 @@ brew install tenv
 
 ```
 brew install --cask terraform-linters/tap/tflint
+```
+
+```
+brew install terraform-docs trivy
 ```
 
 Then, from the repository root:
