@@ -1,0 +1,5 @@
+# scan our terraform, and leave downloaded azure verified modules out of the report
+
+misconfiguration:
+  terraform:
+    exclude-downloaded-modules: true
