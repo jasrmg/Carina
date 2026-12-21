@@ -68,6 +68,18 @@ locals {
       destination_address_prefix = "*"
       description                = "allow https to private endpoints from inside the vnet"
     }
+    allow_postgres_from_vnet = {
+      name                       = "AllowPostgresFromVnet"
+      priority                   = 110
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_range     = "5432"
+      source_address_prefix      = "VirtualNetwork"
+      destination_address_prefix = "*"
+      description                = "allow postgresql to private endpoints from inside the vnet"
+    }
     deny_internet_inbound = {
       name                       = "DenyInternetInbound"
       priority                   = 4096

@@ -21,9 +21,12 @@ Pinned modules:
 | `modules/network_security_group` | `Azure/avm-res-network-networksecuritygroup/azurerm` | `0.7.0` |
 | `modules/storage_account` | `Azure/avm-res-storage-storageaccount/azurerm` | `0.11.2` |
 | `modules/private_endpoint` | `Azure/avm-res-network-privateendpoint/azurerm` | `0.3.1` |
+| `modules/app_service_plan` | `Azure/avm-res-web-serverfarm/azurerm` | `2.1.0` |
+| `modules/app_service` | `Azure/avm-res-web-site/azurerm` | `0.25.1` |
+| `modules/postgresql` | `Azure/avm-res-dbforpostgresql-flexibleserver/azurerm` | `0.3.0` |
 
-The wrappers use the `azapi` provider because the current Azure Verified Modules do. Local modules are not version tagged. External modules are pinned exactly.
+Most wrappers use the `azapi` provider because the current Azure Verified Modules do. The PostgreSQL module `0.3.0` still uses `azurerm` `~> 4.12` plus `azapi`, so that wrapper and the ledger workload roots declare both providers. Local modules are not version tagged. External modules are pinned exactly.
 
 ## Consequences
 
-A version bump is a deliberate pull request. Tests mock `azapi` and assert wrapper outputs. Hand-written `azurerm` resources stay out of the wrappers unless a later decision replaces this one.
+A version bump is a deliberate pull request. Tests mock the providers and assert wrapper outputs. Hand-written `azurerm` resources stay out of the wrappers unless a later decision replaces this one. The PostgreSQL password comes from the environment and is never committed.
