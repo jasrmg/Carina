@@ -1,1 +1,1 @@
-the workload layer. reports asks for storage and takes no subnet id. flowtify asks for storage plus a private endpoint and takes the platform private-endpoints subnet id. each environment folder has its own state.
+the workload layer. reports asks for storage and takes no subnet id. flowtify asks for storage plus a private endpoint and takes the platform private-endpoints subnet id. portal asks for an app service plus a private endpoint. ledger asks for postgresql plus a private endpoint. each environment folder has its own state.
