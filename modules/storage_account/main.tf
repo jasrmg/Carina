@@ -25,6 +25,7 @@ module "avm" {
   shared_access_key_enabled       = false
   tags                            = merge(var.tags, local.standard_tags)
   enable_telemetry                = false
+  role_assignments                = var.role_assignments
 
   network_rules = {
     default_action = "Deny"

@@ -1,7 +1,8 @@
 # private endpoint that requires a subnet id, built by the azure verified module
 
 locals {
-  name = "pe-${var.workload}-${var.environment}"
+  name = var.role == "" ? "pe-${var.workload}-${var.environment}" : "pe-${var.workload}-${var.environment}-${var.role}"
+  psc  = var.role == "" ? "psc-${var.workload}-${var.environment}" : "psc-${var.workload}-${var.environment}-${var.role}"
 
   standard_tags = {
     owner       = var.owner
@@ -21,7 +22,7 @@ module "avm" {
   subnet_resource_id              = var.subnet_id
   private_connection_resource_id  = var.target_resource_id
   subresource_names               = var.subresource_names
-  private_service_connection_name = "psc-${var.workload}-${var.environment}"
+  private_service_connection_name = local.psc
   network_interface_name          = "nic-${local.name}"
   tags                            = merge(var.tags, local.standard_tags)
   enable_telemetry                = false

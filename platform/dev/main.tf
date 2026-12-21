@@ -80,6 +80,18 @@ locals {
       destination_address_prefix = "*"
       description                = "allow postgresql to private endpoints from inside the vnet"
     }
+    allow_mysql_from_vnet = {
+      name                       = "AllowMysqlFromVnet"
+      priority                   = 120
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_range     = "3306"
+      source_address_prefix      = "VirtualNetwork"
+      destination_address_prefix = "*"
+      description                = "allow mysql to private endpoints from inside the vnet"
+    }
     deny_internet_inbound = {
       name                       = "DenyInternetInbound"
       priority                   = 4096
