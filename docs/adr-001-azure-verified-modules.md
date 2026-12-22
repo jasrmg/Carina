@@ -27,8 +27,13 @@ Pinned modules:
 | `modules/key_vault` | `Azure/avm-res-keyvault-vault/azurerm` | `0.13.2` |
 | `modules/mysql` | `Azure/avm-res-dbformysql-flexibleserver/azurerm` | `0.1.9` |
 | `modules/function_app` | `Azure/avm-res-web-site/azurerm` | `0.25.1` |
+| `modules/firewall` | `Azure/avm-res-network-azurefirewall/azurerm` | `0.5.0` |
+| `modules/waf_policy` | `Azure/avm-res-network-applicationgatewaywebapplicationfirewallpolicy/azurerm` | `0.3.0` |
+| `modules/api_management` | `Azure/avm-res-apimanagement-service/azurerm` | `0.10.0` |
 
-Most wrappers use the `azapi` provider because the current Azure Verified Modules do. PostgreSQL `0.3.0`, Key Vault `0.13.2`, and MySQL `0.1.9` still use `azurerm` `~> 4.12` plus `azapi`, so those wrappers and the ledger, secrets, and catalog workload roots declare both providers. The function app reuses the same web-site module as the app service, with `kind = "functionapp"`, and declares only `azapi`. Local modules are not version tagged. External modules are pinned exactly.
+Most wrappers use the `azapi` provider because the current Azure Verified Modules do. PostgreSQL `0.3.0`, Key Vault `0.13.2`, and MySQL `0.1.9` still use `azurerm` `~> 4.12` plus `azapi`, so those wrappers and the ledger, secrets, and catalog workload roots declare both providers. The function app reuses the same web-site module as the app service, with `kind = "functionapp"`, and declares only `azapi`. The firewall wrapper declares only `azapi`. The WAF policy and API Management wrappers declare `azurerm` and `azapi`. Local modules are not version tagged. External modules are pinned exactly.
+
+Firewall, the WAF policy, and API Management are platform modules. Nothing in `platform/` calls them, so a later apply does not create them. The firewall wrapper uses the Basic SKU and no availability zones. The WAF wrapper is the policy, with OWASP 3.2 in Prevention mode, and does not create an Application Gateway. API Management uses `Consumption_0` instead of the module default `Developer_1`. The publisher email comes from the environment and is never committed.
 
 ## Consequences
 
