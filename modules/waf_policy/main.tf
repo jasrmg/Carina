@@ -1,4 +1,4 @@
- # application gateway waf policy, prevention mode, built by the azure verified module. left uncalled so apply does not create it
+# application gateway waf policy, prevention mode, built by the azure verified module. left uncalled so apply does not create it
 
 locals {
   name = "waf-${var.workload}-${var.environment}"
