@@ -1,4 +1,4 @@
-# flowtify dev request. storage plus a private endpoint in the platform subnet
+# flowtify dev request. container app on the platform container-apps subnet
 
 locals {
   workload    = "flowtify"
@@ -14,8 +14,8 @@ module "resource_group" {
   cost_center = var.cost_center
 }
 
-module "storage_account" {
-  source            = "../../../modules/storage_account"
+module "log_analytics" {
+  source            = "../../../modules/log_analytics"
   workload          = local.workload
   environment       = local.environment
   location          = module.resource_group.location
@@ -24,14 +24,38 @@ module "storage_account" {
   cost_center       = var.cost_center
 }
 
-module "private_endpoint" {
-  source             = "../../../modules/private_endpoint"
-  workload           = local.workload
-  environment        = local.environment
-  location           = module.resource_group.location
-  resource_group_id  = module.resource_group.id
-  subnet_id          = var.subnet_id
-  target_resource_id = module.storage_account.id
-  owner              = var.owner
-  cost_center        = var.cost_center
+module "container_app_environment" {
+  source                     = "../../../modules/container_app_environment"
+  workload                   = local.workload
+  environment                = local.environment
+  location                   = module.resource_group.location
+  resource_group_id          = module.resource_group.id
+  subnet_id                  = var.subnet_id
+  log_analytics_workspace_id = module.log_analytics.id
+  owner                      = var.owner
+  cost_center                = var.cost_center
+}
+
+module "container_app" {
+  source                       = "../../../modules/container_app"
+  workload                     = local.workload
+  environment                  = local.environment
+  location                     = module.resource_group.location
+  resource_group_id            = module.resource_group.id
+  container_app_environment_id = module.container_app_environment.id
+  image                        = var.image
+  owner                        = var.owner
+  cost_center                  = var.cost_center
+
+  environment_variables = {
+    FIREBASE_API_KEY             = var.firebase_api_key
+    FIREBASE_AUTH_DOMAIN         = var.firebase_auth_domain
+    FIREBASE_PROJECT_ID          = var.firebase_project_id
+    FIREBASE_STORAGE_BUCKET      = var.firebase_storage_bucket
+    FIREBASE_MESSAGING_SENDER_ID = var.firebase_messaging_sender_id
+    FIREBASE_APP_ID              = var.firebase_app_id
+    CLOUDINARY_UPLOAD_PRESET     = var.cloudinary_upload_preset
+    CLOUDINARY_CLOUD_NAME        = var.cloudinary_cloud_name
+    OPENWEATHER_API_KEY          = var.openweather_api_key
+  }
 }
