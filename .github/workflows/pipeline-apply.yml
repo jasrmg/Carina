@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   apply:
-    uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@0be9e324df8a6a2ffc03482f18faf40211e5d584 # v1.4.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@22214c36b5e43360cebde26ba69da3ec57ccad1a # v1.5.0
     with:
       run_azure: false
       azure_directories: platform/dev,workloads/flowtify/dev
