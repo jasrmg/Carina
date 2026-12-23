@@ -35,12 +35,31 @@ variable "cost_center" {
 
 variable "subnet_id" {
   type        = string
-  description = "container-apps subnet id from the platform outputs"
+  description = "container-apps subnet id. empty reads it from platform state. tests pass a dummy id"
+  default     = ""
 
   validation {
-    condition     = can(regex("^/subscriptions/.+/resourceGroups/.+/providers/Microsoft.Network/virtualNetworks/.+/subnets/.+$", var.subnet_id))
-    error_message = "subnet_id must be a subnet resource id"
+    condition     = var.subnet_id == "" || can(regex("^/subscriptions/.+/resourceGroups/.+/providers/Microsoft.Network/virtualNetworks/.+/subnets/.+$", var.subnet_id))
+    error_message = "subnet_id must be empty or a subnet resource id"
   }
+}
+
+variable "state_resource_group" {
+  type        = string
+  description = "resource group of the terraform state storage account"
+  default     = ""
+}
+
+variable "state_storage_account" {
+  type        = string
+  description = "storage account that holds terraform state"
+  default     = ""
+}
+
+variable "state_container" {
+  type        = string
+  description = "blob container that holds terraform state"
+  default     = "tfstate"
 }
 
 variable "image" {

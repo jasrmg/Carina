@@ -27,5 +27,15 @@ output "container_app_url" {
 
 output "container_app_subnet_id" {
   description = "subnet id the container app environment landed in"
-  value       = var.subnet_id
+  value       = local.container_apps_subnet_id
+}
+
+output "resource_group_id" {
+  description = "resource id of the workload rg"
+  value       = module.resource_group.id
+}
+
+output "container_app_environment_id" {
+  description = "resource id of the container app environment"
+  value       = module.container_app_environment.id
 }

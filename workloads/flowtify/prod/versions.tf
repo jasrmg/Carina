@@ -13,4 +13,6 @@ terraform {
       version = "~> 0.13"
     }
   }
+
+  backend "azurerm" {}
 }
