@@ -126,11 +126,11 @@ run "builds_the_app_on_the_platform_container_apps_subnet" {
   }
 }
 
-run "rejects_an_empty_subnet_id" {
+run "rejects_a_bad_subnet_id" {
   command = plan
 
   variables {
-    subnet_id = ""
+    subnet_id = "vnet-carina-dev"
   }
 
   expect_failures = [var.subnet_id]

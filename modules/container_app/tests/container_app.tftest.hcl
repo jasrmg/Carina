@@ -81,3 +81,29 @@ run "rejects_a_bad_environment_id" {
 
   expect_failures = [var.container_app_environment_id]
 }
+
+run "adds_a_preview_suffix_to_the_name" {
+  command = apply
+
+  variables {
+    name_suffix  = "pr16"
+    min_replicas = 0
+    max_replicas = 2
+  }
+
+  assert {
+    condition     = output.name == "app-carina-dev-pr16"
+    error_message = "preview name should be app-<workload>-<environment>-<suffix>"
+  }
+}
+
+run "rejects_max_replicas_below_min_replicas" {
+  command = plan
+
+  variables {
+    min_replicas = 2
+    max_replicas = 1
+  }
+
+  expect_failures = [var.max_replicas]
+}

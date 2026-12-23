@@ -65,6 +65,11 @@ run "builds_the_public_environment" {
     condition     = output.default_domain == "cae-carina-dev.southeastasia.azurecontainerapps.io"
     error_message = "default domain should come from the container app environment"
   }
+
+  assert {
+    condition     = output.workload_profile_type == "Consumption"
+    error_message = "environment should use the Consumption workload profile"
+  }
 }
 
 run "rejects_an_empty_subnet_id" {
