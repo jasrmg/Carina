@@ -1,0 +1,32 @@
+# destroys one terraform root from manual run on main
+
+name: Destroy
+run-name: Destroy ${{ inputs.target }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Folder to destroy
+        required: true
+        type: choice
+        options:
+          - workloads/flowtify/dev
+          - workloads/flowtify/prod
+          - platform/dev
+          - platform/prod
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+jobs:
+  destroy:
+    uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@22214c36b5e43360cebde26ba69da3ec57ccad1a # v1.5.0
+    with:
+      run_azure: false
+      run_destroy: true
+      azure_directories: ${{ inputs.target }}
+      tf_var_secrets: image,firebase_api_key,firebase_auth_domain,firebase_project_id,firebase_storage_bucket,firebase_messaging_sender_id,firebase_app_id,cloudinary_upload_preset,cloudinary_cloud_name,openweather_api_key,state_resource_group,state_storage_account
+    secrets: inherit
