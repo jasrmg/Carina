@@ -1,0 +1,22 @@
+# applies platform and flowtify on main
+
+name: Apply Flowtify Dev
+run-name: Apply ${{ github.sha }}
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+jobs:
+  apply:
+    uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@0be9e324df8a6a2ffc03482f18faf40211e5d584 # v1.4.0
+    with:
+      run_azure: false
+      azure_directories: platform/dev,workloads/flowtify/dev
+      tf_var_secrets: image,firebase_api_key,firebase_auth_domain,firebase_project_id,firebase_storage_bucket,firebase_messaging_sender_id,firebase_app_id,cloudinary_upload_preset,cloudinary_cloud_name,openweather_api_key,state_resource_group,state_storage_account
+    secrets: inherit
