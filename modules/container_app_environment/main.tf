@@ -28,6 +28,11 @@ module "avm" {
     internal                 = false
   }
 
+  workload_profiles = [{
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }]
+
   public_network_access = "Enabled"
   tags                  = merge(var.tags, local.standard_tags)
   enable_telemetry      = false

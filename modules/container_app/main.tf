@@ -1,7 +1,7 @@
 # public container app on port 3000, built by the azure verified module
 
 locals {
-  name = "app-${var.workload}-${var.environment}"
+  name = var.name_suffix == "" ? "app-${var.workload}-${var.environment}" : "app-${var.workload}-${var.environment}-${var.name_suffix}"
 
   standard_tags = {
     owner       = var.owner
@@ -21,8 +21,12 @@ module "avm" {
   container_app_environment_resource_id = var.container_app_environment_id
 
   template = {
-    min_replicas = 1
-    max_replicas = 1
+    min_replicas = var.min_replicas
+    max_replicas = var.max_replicas
+    http_scale_rules = [{
+      name                = "http"
+      concurrent_requests = tostring(var.http_concurrent_requests)
+    }]
     containers = [
       {
         name   = var.workload

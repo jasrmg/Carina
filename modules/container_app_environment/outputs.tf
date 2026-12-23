@@ -19,3 +19,8 @@ output "tags" {
   description = "tags on the container app environment"
   value       = merge(var.tags, local.standard_tags)
 }
+
+output "workload_profile_type" {
+  description = "workload profile type of the container app environment"
+  value       = module.avm.resource.body.properties.workloadProfiles[0].workloadProfileType
+}

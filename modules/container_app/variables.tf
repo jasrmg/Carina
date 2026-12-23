@@ -92,3 +92,57 @@ variable "tags" {
   description = "extra tags to add. the standard tags win if a key is repeated"
   default     = {}
 }
+
+variable "name_suffix" {
+  type        = string
+  description = "optional suffix for a preview app. empty keeps the name app-<workload>-<environment>"
+  default     = ""
+
+  validation {
+    condition     = var.name_suffix == "" || can(regex("^[a-z0-9]([a-z0-9-]{0,12}[a-z0-9])?$", var.name_suffix))
+    error_message = "name_suffix must be empty or 1 to 14 lowercase letters, digits, or hyphens"
+  }
+
+  validation {
+    condition     = length(var.name_suffix == "" ? "app-${var.workload}-${var.environment}" : "app-${var.workload}-${var.environment}-${var.name_suffix}") <= 32
+    error_message = "container app name must be 32 characters or fewer"
+  }
+}
+
+variable "min_replicas" {
+  type        = number
+  description = "minimum replica count. 0 lets a preview scale to zero"
+  default     = 1
+
+  validation {
+    condition     = var.min_replicas >= 0 && var.min_replicas <= 10
+    error_message = "min_replicas must be between 0 and 10"
+  }
+}
+
+variable "max_replicas" {
+  type        = number
+  description = "maximum replica count"
+  default     = 1
+
+  validation {
+    condition     = var.max_replicas >= 1 && var.max_replicas <= 10
+    error_message = "max_replicas must be between 1 and 10"
+  }
+
+  validation {
+    condition     = var.max_replicas >= var.min_replicas
+    error_message = "max_replicas must be greater than or equal to min_replicas"
+  }
+}
+
+variable "http_concurrent_requests" {
+  type        = number
+  description = "concurrent requests per replica before the http scale rule adds a replica"
+  default     = 10
+
+  validation {
+    condition     = var.http_concurrent_requests >= 1 && var.http_concurrent_requests <= 1000
+    error_message = "http_concurrent_requests must be between 1 and 1000"
+  }
+}
