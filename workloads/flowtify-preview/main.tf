@@ -40,7 +40,8 @@ module "container_app" {
   cost_center                  = var.cost_center
 
   environment_variables = {
-    ENVIRONMENT                  = local.environment
+    ENVIRONMENT                  = "preview"
+    PREVIEW_PR                   = tostring(var.pull_request_number)
     FIREBASE_API_KEY             = var.firebase_api_key
     FIREBASE_AUTH_DOMAIN         = var.firebase_auth_domain
     FIREBASE_PROJECT_ID          = var.firebase_project_id
