@@ -21,7 +21,7 @@ Carina provisions the Azure landing zone that hosts the apps [Sirius](https://gi
 - a security scan of the configuration
 - `terraform test` with a mock provider
 
-The Flowtify workload creates the resource group, logs, and Container Apps environment. The Flowtify workflow deploys the app onto that environment. The apply callers still target `platform/dev` only.
+The Flowtify workload creates the resource group, logs, and Container Apps environment. The Flowtify workflow deploys the app onto that environment. Pull requests plan `platform/dev` and `workloads/flowtify/dev`.
 
 ## Layout
 
