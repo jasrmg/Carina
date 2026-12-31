@@ -1,1 +1,1 @@
-thin local modules that wrap azure verified modules, called by the platform and workload folders. log analytics, the container apps environment, and the container app host flowtify. firewall, the waf policy, and api management are written and left uncalled.
+thin local modules that wrap azure verified modules, called by the platform and workload folders. log analytics and the container apps environment host the flowtify landing zone. the container app module stays for later preview apps. firewall, the waf policy, and api management are written and left uncalled.
