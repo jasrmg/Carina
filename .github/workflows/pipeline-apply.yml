@@ -14,9 +14,16 @@ permissions:
 
 jobs:
   apply:
-    uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@22214c36b5e43360cebde26ba69da3ec57ccad1a # v1.5.0
+    uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@528062d96d1c4148bb18c208a820f6b61ee87102 # v1.7.0
     with:
       run_azure: false
       azure_directories: platform/dev,workloads/flowtify/dev
+      azure_plan_client_id: ${{ secrets.AZURE_PLAN_CLIENT_ID }}
+      azure_apply_client_id: ${{ secrets.AZURE_APPLY_CLIENT_ID }}
+      azure_tenant_id: ${{ secrets.AZURE_TENANT_ID }}
+      azure_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      backend_resource_group: ${{ secrets.STATE_RESOURCE_GROUP }}
+      backend_storage_account: ${{ secrets.STATE_STORAGE_ACCOUNT }}
       tf_var_secrets: image,firebase_api_key,firebase_auth_domain,firebase_project_id,firebase_storage_bucket,firebase_messaging_sender_id,firebase_app_id,cloudinary_upload_preset,cloudinary_cloud_name,openweather_api_key,state_resource_group,state_storage_account
     secrets: inherit
+    
