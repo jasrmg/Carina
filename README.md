@@ -8,11 +8,11 @@ Carina is an Azure landing zone written in Terraform. It has two layers. The pla
 
 The two layers meet at one point, the subnet id. The platform outputs the virtual network id and a map of subnet ids. A workload that needs the network, such as a container app or a private endpoint, takes a subnet id and lands in that subnet. A workload with no network of its own, such as a storage account or a managed identity, leaves the subnet id out. Both still live in the landing zone's subscription, so the same policy and tags apply.
 
-Carina is built to host the apps that [Sirius](https://github.com/jasrmg/Sirius) builds and tests. Sirius produces an image and promotes the same digest through each environment, and Carina is where that image runs.
+Carina provisions the Azure landing zone that hosts the apps [Sirius](https://github.com/jasrmg/Sirius) builds. Sirius produces an image and promotes the same digest through each environment. The app repository deploys that digest onto the Container Apps environment Carina creates. Vercel stays the live Flowtify site.
 
 ## Status
 
-Carina is under construction. Until an Azure account is attached, every check runs offline and nothing is deployed:
+`platform/dev` is applied. Pull requests plan the listed folders and comment the result. A merge to `main` applies after the `terraform` environment approval. Offline checks still run on every pull request:
 
 - `terraform fmt -check`
 - `terraform init -backend=false`
@@ -21,7 +21,7 @@ Carina is under construction. Until an Azure account is attached, every check ru
 - a security scan of the configuration
 - `terraform test` with a mock provider
 
-There is no `plan` or `apply` yet. Remote state, a plan comment on every pull request, and a first running workload come after the Azure account exists.
+The Flowtify workload creates the resource group, logs, and Container Apps environment. The Flowtify workflow deploys the app onto that environment. The apply callers still target `platform/dev` only.
 
 ## Layout
 
@@ -29,7 +29,7 @@ There is no `plan` or `apply` yet. Remote state, a plan comment on every pull re
 | --- | --- |
 | `modules/` | Thin local modules. Each one wraps an [Azure Verified Module](https://azure.github.io/Azure-Verified-Modules/) with Carina's names, tags, and input checks. Firewall, the WAF policy, and API Management are written and left uncalled. |
 | `platform/` | The platform layer. One folder per environment, `dev` and `prod`, each with its own state. Each subnet has its own network security group. The private-endpoints group allows HTTPS, PostgreSQL, and MySQL from inside the VNet. |
-| `workloads/` | The workload layer. One folder per request, each with its own state. Current requests are `reports`, `flowtify`, `portal`, `ledger`, `secrets`, `catalog`, and `jobs`. Flowtify asks for a container app on the platform `container-apps` subnet. |
+| `workloads/` | The workload layer. One folder per request, each with its own state. Current requests are `reports`, `flowtify`, `portal`, `ledger`, `secrets`, `catalog`, and `jobs`. Flowtify asks for a Container Apps environment on the platform `container-apps` subnet. The Flowtify workflow deploys the app onto that environment. |
 | `docs/` | The diagram and the decision records. |
 
 ## How it is built

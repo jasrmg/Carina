@@ -47,52 +47,15 @@ mock_provider "azapi" {
       }
     }
   }
-
-  override_resource {
-    target = module.container_app.module.avm.azapi_resource.container_app
-    values = {
-      id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-flowtify-dev/providers/Microsoft.App/containerApps/app-flowtify-dev"
-      output = {
-        properties = {
-          customDomainVerificationId = "mock-verification"
-          latestReadyRevisionName    = "app-flowtify-dev--mock"
-          latestRevisionName         = "app-flowtify-dev--mock"
-          outboundIpAddresses        = ["203.0.113.10"]
-          configuration = {
-            ingress = {
-              fqdn = "app-flowtify-dev.cae-flowtify-dev.southeastasia.azurecontainerapps.io"
-            }
-          }
-        }
-      }
-    }
-  }
-
-  override_data {
-    target = module.container_app.module.avm.data.azapi_resource.rg
-    values = {
-      id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-flowtify-dev"
-    }
-  }
 }
 
 mock_provider "time" {}
 
 variables {
-  subnet_id                    = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-carina-dev/providers/Microsoft.Network/virtualNetworks/vnet-carina-dev/subnets/container-apps"
-  image                        = "ghcr.io/jasrmg/flowtify@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
-  firebase_api_key             = "test-firebase-api-key"
-  firebase_auth_domain         = "flowtify-azure.firebaseapp.com"
-  firebase_project_id          = "flowtify-azure"
-  firebase_storage_bucket      = "flowtify-azure.firebasestorage.app"
-  firebase_messaging_sender_id = "000000000000"
-  firebase_app_id              = "1:000000000000:web:test"
-  cloudinary_upload_preset     = "flowtify"
-  cloudinary_cloud_name        = "testcloud"
-  openweather_api_key          = "test-openweather-key"
+  subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-carina-dev/providers/Microsoft.Network/virtualNetworks/vnet-carina-dev/subnets/container-apps"
 }
 
-run "builds_the_app_on_the_platform_container_apps_subnet" {
+run "builds_the_environment_on_the_platform_container_apps_subnet" {
   command = apply
 
   assert {
@@ -111,16 +74,6 @@ run "builds_the_app_on_the_platform_container_apps_subnet" {
   }
 
   assert {
-    condition     = output.container_app_name == "app-flowtify-dev"
-    error_message = "container app name should be app-flowtify-dev"
-  }
-
-  assert {
-    condition     = output.container_app_url == "https://app-flowtify-dev.cae-flowtify-dev.southeastasia.azurecontainerapps.io"
-    error_message = "container app url should come from the app ingress"
-  }
-
-  assert {
     condition     = output.container_app_subnet_id == var.subnet_id
     error_message = "container app environment should use the platform container-apps subnet id"
   }
@@ -134,14 +87,4 @@ run "rejects_a_bad_subnet_id" {
   }
 
   expect_failures = [var.subnet_id]
-}
-
-run "rejects_an_image_tag" {
-  command = plan
-
-  variables {
-    image = "ghcr.io/jasrmg/flowtify:v1.1.0"
-  }
-
-  expect_failures = [var.image]
 }
