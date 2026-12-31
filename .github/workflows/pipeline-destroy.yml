@@ -25,8 +25,8 @@ jobs:
   destroy:
     uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@a9dc7d48c128cc3b2e313bbe0825e1a1c3f2f711 # v1.7.1
     with:
-      run_azure: false
+      run_azure: true
       run_destroy: true
       azure_directories: ${{ inputs.target }}
-      tf_var_secrets: image,firebase_api_key,firebase_auth_domain,firebase_project_id,firebase_storage_bucket,firebase_messaging_sender_id,firebase_app_id,cloudinary_upload_preset,cloudinary_cloud_name,openweather_api_key,state_resource_group,state_storage_account
+      tf_var_secrets: state_resource_group,state_storage_account
     secrets: inherit
