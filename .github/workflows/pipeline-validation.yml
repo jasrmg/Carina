@@ -16,6 +16,6 @@ jobs:
   validate:
     uses: jasrmg/Sirius/.github/workflows/pipeline-terraform.yml@a9dc7d48c128cc3b2e313bbe0825e1a1c3f2f711 # v1.7.1
     with:
-      run_azure: false
-      azure_directories: platform/dev,workloads/flowtify/dev
+      run_azure: true
+      azure_directories: platform/dev
     secrets: inherit
