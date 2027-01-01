@@ -146,3 +146,20 @@ variable "http_concurrent_requests" {
     error_message = "http_concurrent_requests must be between 1 and 1000"
   }
 }
+
+variable "target_port" {
+  type        = number
+  description = "port the container listens on. flowtify and grafana use 3000. prometheus uses 9090"
+  default     = 3000
+
+  validation {
+    condition     = var.target_port >= 1 && var.target_port <= 65535 && floor(var.target_port) == var.target_port
+    error_message = "target_port must be a whole number between 1 and 65535"
+  }
+}
+
+variable "external_enabled" {
+  type        = bool
+  description = "true publishes the app outside the environment. false keeps it reachable only from apps in the same environment"
+  default     = true
+}

@@ -1,4 +1,4 @@
-# public container app on port 3000, built by the azure verified module
+# container app built by the azure verified module. port 3000 and public ingress stay the defaults
 
 locals {
   name = var.name_suffix == "" ? "app-${var.workload}-${var.environment}" : "app-${var.workload}-${var.environment}-${var.name_suffix}"
@@ -44,8 +44,8 @@ module "avm" {
   }
 
   ingress = {
-    external_enabled = true
-    target_port      = 3000
+    external_enabled = var.external_enabled
+    target_port      = var.target_port
     transport        = "auto"
     traffic_weight = [
       {

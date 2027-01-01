@@ -107,3 +107,28 @@ run "rejects_max_replicas_below_min_replicas" {
 
   expect_failures = [var.max_replicas]
 }
+
+run "accepts_an_internal_prometheus_port" {
+  command = apply
+
+  variables {
+    workload         = "prometheus"
+    target_port      = 9090
+    external_enabled = false
+  }
+
+  assert {
+    condition     = output.name == "app-prometheus-dev"
+    error_message = "internal name should still be app-<workload>-<environment>"
+  }
+}
+
+run "rejects_a_bad_target_port" {
+  command = plan
+
+  variables {
+    target_port = 0
+  }
+
+  expect_failures = [var.target_port]
+}

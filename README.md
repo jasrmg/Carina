@@ -21,7 +21,7 @@ Carina provisions the Azure landing zone that hosts the apps [Sirius](https://gi
 - a security scan of the configuration
 - `terraform test` with a mock provider
 
-The Flowtify workload creates the resource group, logs, and Container Apps environment. The Flowtify workflow deploys the app onto that environment. Pull requests plan `platform/dev` and `workloads/flowtify/dev`.
+The Flowtify workload creates the resource group, logs, and Container Apps environment. The Flowtify workflow deploys the app onto that environment. The Lyra workload places Prometheus and Grafana beside that app. Pull requests plan `platform/dev`, `workloads/flowtify/dev`, and `workloads/lyra/dev`.
 
 ## Layout
 
@@ -29,7 +29,7 @@ The Flowtify workload creates the resource group, logs, and Container Apps envir
 | --- | --- |
 | `modules/` | Thin local modules. Each one wraps an [Azure Verified Module](https://azure.github.io/Azure-Verified-Modules/) with Carina's names, tags, and input checks. Firewall, the WAF policy, and API Management are written and left uncalled. |
 | `platform/` | The platform layer. One folder per environment, `dev` and `prod`, each with its own state. Each subnet has its own network security group. The private-endpoints group allows HTTPS, PostgreSQL, and MySQL from inside the VNet. |
-| `workloads/` | The workload layer. One folder per request, each with its own state. Current requests are `reports`, `flowtify`, `portal`, `ledger`, `secrets`, `catalog`, and `jobs`. Flowtify asks for a Container Apps environment on the platform `container-apps` subnet. The Flowtify workflow deploys the app onto that environment. |
+| `workloads/` | The workload layer. One folder per request, each with its own state. Current requests are `reports`, `flowtify`, `lyra`, `portal`, `ledger`, `secrets`, `catalog`, and `jobs`. Flowtify asks for a Container Apps environment on the platform `container-apps` subnet. The Flowtify workflow deploys the app onto that environment. Lyra places Prometheus and Grafana in that same environment. |
 | `docs/` | The diagram and the decision records. |
 
 ## How it is built
