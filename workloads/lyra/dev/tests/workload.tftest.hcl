@@ -86,6 +86,15 @@ run "builds_internal_prometheus_and_public_grafana" {
   }
 }
 
+run "plans_before_the_prometheus_url_is_known" {
+  command = plan
+
+  assert {
+    condition     = output.grafana_name == "app-grafana-dev"
+    error_message = "a first plan should work while the prometheus url is still unknown"
+  }
+}
+
 run "rejects_an_image_tag" {
   command = plan
 

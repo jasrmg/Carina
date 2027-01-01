@@ -55,7 +55,7 @@ module "grafana" {
   cost_center                  = var.cost_center
 
   environment_variables = {
-    PROMETHEUS_URL             = "http://app-prometheus-dev"
+    PROMETHEUS_URL             = module.prometheus.url
     GF_SECURITY_ADMIN_USER     = "admin"
     GF_SECURITY_ADMIN_PASSWORD = var.grafana_admin_password
     GF_USERS_ALLOW_SIGN_UP     = "false"
