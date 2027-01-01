@@ -11,6 +11,7 @@ on:
         required: true
         type: choice
         options:
+          - workloads/lyra/dev
           - workloads/flowtify/dev
           - workloads/flowtify/prod
           - platform/dev
@@ -28,5 +29,5 @@ jobs:
       run_azure: true
       run_destroy: true
       azure_directories: ${{ inputs.target }}
-      tf_var_secrets: state_resource_group,state_storage_account
+      tf_var_secrets: state_resource_group,state_storage_account,grafana_admin_password
     secrets: inherit
