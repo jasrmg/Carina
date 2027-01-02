@@ -55,6 +55,9 @@ module "avm" {
     ]
   }
 
+  managed_identities = {
+    system_assigned = var.system_assigned_identity
+  }
   tags             = merge(var.tags, local.standard_tags)
   enable_telemetry = false
 }

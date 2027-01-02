@@ -87,7 +87,7 @@ variable "prometheus_image" {
 variable "grafana_image" {
   type        = string
   description = "grafana image pinned by digest"
-  default     = "ghcr.io/jasrmg/lyra-grafana@sha256:e60fcfa1f1c9308b89e3cd5522c8de40898c89388e56f0c13e7deb9a9c2499d9"
+  default     = "ghcr.io/jasrmg/lyra-grafana@sha256:9cb5d0c0ce4299a1d18af1691d44f33db5724c39947ff1ad4387784d8d47ab6b"
 
   validation {
     condition     = can(regex("^.+@sha256:[0-9a-f]{64}$", var.grafana_image))

@@ -49,15 +49,18 @@ module "grafana" {
   image                        = var.grafana_image
   target_port                  = 3000
   external_enabled             = true
+  system_assigned_identity     = true
   min_replicas                 = 1
   max_replicas                 = 1
   owner                        = var.owner
   cost_center                  = var.cost_center
 
   environment_variables = {
-    PROMETHEUS_URL             = module.prometheus.url
-    GF_SECURITY_ADMIN_USER     = "admin"
-    GF_SECURITY_ADMIN_PASSWORD = var.grafana_admin_password
-    GF_USERS_ALLOW_SIGN_UP     = "false"
+    PROMETHEUS_URL                    = module.prometheus.url
+    GF_SECURITY_ADMIN_USER            = "admin"
+    GF_SECURITY_ADMIN_PASSWORD        = var.grafana_admin_password
+    GF_USERS_ALLOW_SIGN_UP            = "false"
+    GF_AZURE_MANAGED_IDENTITY_ENABLED = "true"
+    AZURE_SUBSCRIPTION_ID             = split("/", local.resource_group_id)[2]
   }
 }
