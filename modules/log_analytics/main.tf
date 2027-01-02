@@ -21,6 +21,8 @@ module "avm" {
   log_analytics_workspace_sku                           = "PerGB2018"
   log_analytics_workspace_retention_in_days             = 30
   log_analytics_workspace_shared_keys_retrieval_enabled = false
+  log_analytics_workspace_internet_ingestion_enabled    = "true"
+  log_analytics_workspace_internet_query_enabled        = "true"
   tags                                                  = merge(var.tags, local.standard_tags)
   enable_telemetry                                      = false
 }
