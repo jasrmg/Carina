@@ -163,3 +163,9 @@ variable "external_enabled" {
   description = "true publishes the app outside the environment. false keeps it reachable only from apps in the same environment"
   default     = true
 }
+
+variable "system_assigned_identity" {
+  type        = bool
+  description = "true gives the app its own azure identity"
+  default     = false
+}
